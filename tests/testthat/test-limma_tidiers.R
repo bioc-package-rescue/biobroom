@@ -40,8 +40,8 @@ test_that("voom tidier adds weight column", {
     ld <- tidy(elist)
     ldp <- tidy(elist, addTargets=TRUE)
 
-    expect_equal(transform(td, weight=NULL), ld)
-    expect_equal(transform(tdp, weight=NULL), ldp)
+    expect_equal(as.data.frame(transform(td, weight=NULL)), as.data.frame(ld))
+    expect_equal(as.data.frame(transform(tdp, weight=NULL)), as.data.frame(ldp))
 })
 
 test_that("voomWithQualityWeights tidier adds weight and sample.weight columns", {
@@ -67,6 +67,6 @@ test_that("voomWithQualityWeights tidier adds weight and sample.weight columns",
     ld <- tidy(elist)
     ldp <- tidy(elist, addTargets=TRUE)
 
-    expect_equal(transform(td, weight=NULL), ld)
-    expect_equal(transform(tdp, weight=NULL), ldp)
+    expect_equal(as.data.frame(transform(td, weight=NULL)), as.data.frame(ld))
+    expect_equal(as.data.frame(transform(tdp, weight=NULL)), as.data.frame(ldp))
 })
