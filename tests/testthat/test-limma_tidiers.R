@@ -56,7 +56,7 @@ test_that("voomWithQualityWeights tidier adds weight and sample.weight columns",
 
     expect_is(td[['sample.weight']], 'numeric')
     expect_is(tdp[['sample.weight']], 'numeric')
-    expect_equal(td[['sample.weight']], tdp[['sample.weight']])
+    expect_equal(unname(td[['sample.weight']]), unname(tdp[['sample.weight']]))
 
     ## vanilla limma tidy has been verified, so ensure that these tidied objects
     ## match base limma tidies objects
