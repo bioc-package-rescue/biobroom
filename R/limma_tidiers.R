@@ -177,13 +177,17 @@ tidy.EList <- function(x, addTargets=FALSE, ...) {
     rownames(x$weights) <- rownames(x$E)
     ret$weight <- tidy_matrix(x$weights)$value
   }
-  if (!is.null(x$sample.weights)) {
-      sw <- setNames(x$sample.weights, colnames(x))
+  sample.weights <- x$sample.weights
+  if (is.null(sample.weights)) {
+      sample.weights <- x$targets$sample.weights
+  }
+  if (!is.null(sample.weights)) {
+      sw <- setNames(sample.weights, colnames(x$E))
       ret$sample.weight <- sw[ret$sample]
   }
   if (addTargets) {
       targets <- x$targets
-      rownames(targets) <- colnames(x)
+      rownames(targets) <- colnames(x$E)
       ret <- cbind(
           ret[, setdiff(names(ret), 'value')],
           targets[ret$sample,,drop=FALSE],

@@ -11,7 +11,7 @@ finish <- function(x) {
 
     opt <- getOption("biobroom.return", default = "tbl_df")
     if (opt == "tbl_df") {
-        dplyr::tbl_df(x)
+        dplyr::as_tibble(x)
     } else if (opt == "tbl_dt") {
         dplyr::tbl_dt(x)
     } else if (opt == "data.table") {
